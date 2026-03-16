@@ -1,0 +1,80 @@
+{
+  "sun": {
+    "radius": 100,
+    "color": [255, 255, 100]
+  },
+  "planets": [
+    {
+      "name": "Merkur",
+      "radius": 3,
+      "color": [180, 180, 180],
+      "orbit_radius_x": 314,
+      "orbit_radius_y": 289,
+      "speed": 0.0235,
+      "start_angle": 0.5
+    },
+    {
+      "name": "Venus",
+      "radius": 7,
+      "color": [220, 180, 100],
+      "orbit_radius_x": 582,
+      "orbit_radius_y": 535,
+      "speed": 0.0175,
+      "start_angle": 1.2
+    },
+    {
+      "name": "Erde",
+      "radius": 11,
+      "color": [50, 150, 255],
+      "orbit_radius_x": 800,
+      "orbit_radius_y": 736,
+      "speed": 0.0145,
+      "start_angle": 2.5
+    },
+    {
+      "name": "Mars",
+      "radius": 6,
+      "color": [200, 80, 50],
+      "orbit_radius_x": 1219,
+      "orbit_radius_y": 1121,
+      "speed": 0.012,
+      "start_angle": 4.0
+    },
+    {
+      "name": "Jupiter",
+      "radius": 121,
+      "color": [200, 160, 100],
+      "orbit_radius_x": 4162,
+      "orbit_radius_y": 3829,
+      "speed": 0.0065,
+      "start_angle": 1.0
+    },
+    {
+      "name": "Saturn",
+      "radius": 100,
+      "color": [220, 200, 130],
+      "orbit_radius_x": 7630,
+      "orbit_radius_y": 7020,
+      "speed": 0.0045,
+      "start_angle": 3.5
+    },
+    {
+      "name": "Uranus",
+      "radius": 44,
+      "color": [100, 220, 220],
+      "orbit_radius_x": 15352,
+      "orbit_radius_y": 14124,
+      "speed": 0.003,
+      "start_angle": 5.0
+    },
+    {
+      "name": "Neptun",
+      "radius": 43,
+      "color": [60, 80, 220],
+      "orbit_radius_x": 24056,
+      "orbit_radius_y": 22132,
+      "speed": 0.0025,
+      "start_angle": 2.0
+    }
+  ]
+}
