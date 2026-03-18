@@ -1,0 +1,35 @@
+{
+  "sun": {
+    "radius": 80,
+    "color": [255, 255, 100]
+  },
+  "planets": [
+    {
+      "name": "Merkur",
+      "radius": 3,
+      "color": [180, 180, 180],
+      "orbit_radius_x": 314,
+      "orbit_radius_y": 289,
+      "speed": 0.0235,
+      "start_angle": 0.5
+    },
+    {
+      "name": "Venus",
+      "radius": 7,
+      "color": [220, 180, 100],
+      "orbit_radius_x": 582,
+      "orbit_radius_y": 535,
+      "speed": 0.0175,
+      "start_angle": 1.2
+    },
+    {
+      "name": "Erde",
+      "radius": 11,
+      "color": [50, 150, 255],
+      "orbit_radius_x": 800,
+      "orbit_radius_y": 736,
+      "speed": 0.0145,
+      "start_angle": 2.5
+    }
+  ]
+}

@@ -67,6 +67,7 @@ last_tick = 0
 followed_planet = None
 expeditions = []
 show_expedition_popup = False
+map = None
 
 # camera movement
 offset = [0, 0]
@@ -204,30 +205,28 @@ def deactivate_tool():
 
 # Laden eines Systems aus json
 def load_solar_system(filepath, center):
-    with open(filepath, "r") as f:
-        data = json.load(f)
+    if filepath:
+        with open(filepath, "r") as f:
+            data = json.load(f)
 
-    loaded_shapes = []
-    for p in data["planets"]:
-        angle = p["start_angle"]
-        x = center[0] + math.cos(angle) * p["orbit_radius_x"]
-        y = center[1] + math.sin(angle) * p["orbit_radius_y"]
-        loaded_shapes.append({
-            "type": "planet",
-            "name": p["name"],
-            "position": (x, y),
-            "center": center,
-            "radius": p["radius"],
-            "color": tuple(p["color"]),
-            "radius_x": p["orbit_radius_x"],
-            "radius_y": p["orbit_radius_y"],
-            "angle": angle,
-            "speed": p["speed"]
-        })
-    return data["sun"], loaded_shapes
-
-sun_data, solar_shapes = load_solar_system(ASSETS_DIR + "/solar_system.json", center)
-shapes.extend(solar_shapes)
+        loaded_shapes = []
+        for p in data["planets"]:
+            angle = p["start_angle"]
+            x = center[0] + math.cos(angle) * p["orbit_radius_x"]
+            y = center[1] + math.sin(angle) * p["orbit_radius_y"]
+            loaded_shapes.append({
+                "type": "planet",
+                "name": p["name"],
+                "position": (x, y),
+                "center": center,
+                "radius": p["radius"],
+                "color": tuple(p["color"]),
+                "radius_x": p["orbit_radius_x"],
+                "radius_y": p["orbit_radius_y"],
+                "angle": angle,
+                "speed": p["speed"]
+            })
+        return data["sun"], loaded_shapes
 
 # buttons
 miner_button = Button(10, 10, 150, 30, "Miner")
@@ -325,20 +324,27 @@ def update_and_draw_expeditions(screen, expeditions):
 # --- Hauptfunktionen ---
 # --- Menü ---
 def draw_menu(screen, mouse_pos, events):
+    global map
     screen.fill((30, 30, 60))
     draw_text(screen, "A Space Game", font, (255, 255, 255), center=(screensize[0]//2, screensize[1]//2 - 50))
     start_button = Button(screensize[0]//2 - 50, screensize[1]//2 + 10, 100, 40, "Start")
+    tutorial_button = Button(screensize[0]//2 - 50, screensize[1]//2 + 60, 100, 40, "Tutorial")
     start_button.draw(screen, mouse_pos)
+    tutorial_button.draw(screen, mouse_pos)
 
     for event in events:
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if start_button.is_clicked(mouse_pos):
+                map = "our_solar_system"
+                return "game"
+            if tutorial_button.is_clicked(mouse_pos):
+                map = "tutorial_system"
                 return "game"
     return "menu"
 
 # --- Spiel ---
 def draw_game(screen, mouse_pos, events):
-    global active_tool, ressources, dragging, drag_start, offset_start, last_tick, energy_used, energy_total, center, zoom, PLANET_SIZE_MIN, PLANET_SIZE_MAX, SPEED_MIN, SPEED_MAX, sun_data, followed_planet, show_expedition_popup
+    global active_tool, ressources, dragging, drag_start, offset_start, last_tick, energy_used, energy_total, center, zoom, PLANET_SIZE_MIN, PLANET_SIZE_MAX, SPEED_MIN, SPEED_MAX, sun_data, followed_planet, show_expedition_popup  
     mouse_pos = pygame.mouse.get_pos()
     now = pygame.time.get_ticks()
     
@@ -615,6 +621,9 @@ while running:
     if state == "menu":
         state = draw_menu(screen, mouse_pos, events)
     elif state == "game":
+        if not shapes:
+            sun_data, solar_shapes = load_solar_system(ASSETS_DIR + f"/{map}.json", center)
+            shapes.extend(solar_shapes)
         draw_game(screen, mouse_pos, events)
 
     pygame.display.flip()
